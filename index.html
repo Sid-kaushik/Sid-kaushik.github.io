@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Siddharth Kaushik — Mobile Technical Lead</title>
+<meta name="claude:search" content="A personal portfolio site for a mobile technical lead, opening with an interactive 3D phone that floats and turns with the pointer while modules orbit it. Below are sections on expertise, a career timeline of roles, featured and smaller projects, working principles, toolbox, awards, education and contact. Dark forest-green hero with Android-green and coral accents, like a developer's landing page or online CV.">
+<meta name="description" content="Siddharth Kaushik — Mobile Technical Lead. Android, Kotlin, SDK architecture and secure mobile platforms.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: confident engineer, calm and precise, a little playful in the hero.
+   IDEA: a device on a workbench — the phone he builds for, with its modules in orbit.
+   PICTURE: a live 3D handset showing a mini-app host screen, rings and SDK modules circling it.
+   COLOUR and TYPE: deep forest #0a1a14 field, Android green #3ddc84, coral #ff7a59 accent; Sora 700 + Inter.
+   LAYOUT: full-bleed hero (words + 3D), then expertise grid, work cards, principles, toolbox, contact footer. */
+:root{color-scheme:light dark;
+  --bg:light-dark(#f6faf7,#07120e);--ink:light-dark(#0b231a,#e6f3ec);--mute:light-dark(#4a6358,#9bb8aa);
+  --card:light-dark(#ffffff,#0e1f18);--line:light-dark(#d5e5dc,#1b3529);
+  --green:#3ddc84;--deep:#0a1a14;--coral:#ff7a59;--gink:light-dark(#0f7a45,#3ddc84)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Sora,Inter,sans-serif;line-height:1.08;text-wrap:balance;margin:0}
+h2{font-size:clamp(30px,4vw,44px)}h3{font-size:19px}
+a{color:inherit}
+.band{padding:clamp(48px,7vw,104px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{font-size:17px;color:var(--mute);max-width:62ch;margin:14px 0 0}
+
+/* nav */
+nav{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;gap:20px;padding:14px max(5vw,16px);
+  color:#e6f3ec;transition:background .3s,backdrop-filter .3s}
+nav.solid{background:rgba(7,18,14,.78);backdrop-filter:blur(12px)}
+.mono{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font:700 15px Sora;color:var(--deep);
+  background:linear-gradient(140deg,var(--green),#a8f0c6)}
+nav .links{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+nav .links a{text-decoration:none;padding:10px 12px;border-radius:10px;font-weight:500;font-size:15px;opacity:.85}
+nav .links a:hover,nav .links a:focus-visible{opacity:1;background:rgba(255,255,255,.08)}
+
+/* hero */
+.hero{position:relative;min-height:100svh;background:radial-gradient(120% 90% at 75% 40%,#11402c 0%,#0a1a14 55%,#050d0a 100%);
+  color:#e6f3ec;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:center;gap:24px;
+  padding:110px max(5vw,16px) 64px;overflow:hidden}
+.hero .copy{position:relative;z-index:2;max-width:600px;justify-self:end;width:100%}
+.hero h1{font-size:clamp(44px,6.4vw,84px);line-height:1}
+.hero h1 span{display:block;color:var(--green)}
+.role{font:600 18px Inter;margin:18px 0 0;color:#cfe8da}
+.hero p.intro{font-size:17px;color:#a9c7b8;max-width:52ch;margin:16px 0 0}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:14px;font-weight:600;
+  text-decoration:none;transition:transform .2s,box-shadow .2s}
+.btn.pri{background:var(--green);color:#052113;box-shadow:0 10px 30px -10px rgba(61,220,132,.7)}
+.btn.sec{border:1px solid rgba(230,243,236,.25);color:#e6f3ec}
+.btn:hover{transform:translateY(-2px)}.btn:focus-visible,a:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+.btn svg{width:20px;height:20px}
+.facts{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:34px;font-size:14px;color:#9bb8aa}
+.facts b{color:#e6f3ec;font-weight:600}
+.stage{position:relative;height:min(78vh,720px);min-height:420px}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab}
+.stage .fallback{position:absolute;inset:12% 30%;border-radius:44px;background:linear-gradient(160deg,#1c3b2d,#0b1712);
+  box-shadow:0 0 0 10px #12261d,0 40px 80px -20px #000;display:none}
+.nogl .stage .fallback{display:block}
+.hint{position:absolute;bottom:6px;left:50%;transform:translateX(-50%);font-size:13px;color:#7fa391;white-space:nowrap}
+.scrolldown{position:absolute;left:50%;bottom:20px;width:26px;height:42px;border:2px solid rgba(230,243,236,.35);border-radius:14px}
+.scrolldown::after{content:"";position:absolute;left:50%;top:8px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:var(--green);animation:sd 1.8s infinite}
+@keyframes sd{0%{opacity:0;transform:translateY(0)}40%{opacity:1}100%{opacity:0;transform:translateY(14px)}}
+
+/* expertise */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:18px;margin-top:40px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px;transition:transform .25s,border-color .25s}
+.tile:hover{transform:translateY(-4px);border-color:var(--gink)}
+.tile .ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;margin-bottom:18px;
+  background:color-mix(in srgb,var(--green) 16%,transparent);color:var(--gink)}
+.tile .ic svg{width:24px;height:24px}
+.tile p{color:var(--mute);margin:8px 0 0;font-size:15.5px}
+
+/* work */
+.work{background:var(--deep);color:#e6f3ec}
+.work .lead{color:#a9c7b8}
+.proj{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;margin-top:40px;align-items:stretch}
+.card{border-radius:24px;padding:clamp(22px,3vw,36px);background:linear-gradient(160deg,#123325,#0b1d16);border:1px solid #1f4434;display:flex;flex-direction:column}
+.card.alt{background:linear-gradient(160deg,#1b1714,#120f0d);border-color:#3a2a22}
+.card .k{font-size:14px;color:var(--green);font-weight:600}.card.alt .k{color:var(--coral)}
+.card h3{font-size:clamp(22px,2.4vw,28px);margin:8px 0 10px}
+.card p{color:#b5cfc2;margin:0 0 14px}
+.card ul{margin:0 0 18px;padding-left:18px;color:#cfe3d8}.card li{margin:6px 0}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
+.tags span{font-size:13px;padding:5px 11px;border-radius:999px;background:rgba(61,220,132,.12);color:#bdf3d4}
+.card.alt .tags span{background:rgba(255,122,89,.14);color:#ffd2c4}
+.card a.more{margin-top:18px;font-weight:600;color:#e6f3ec;text-underline-offset:4px}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:4px 0 18px;font-size:13.5px}
+.flow i{font-style:normal;padding:7px 12px;border-radius:10px;background:#0a1712;border:1px solid #2a5543;color:#d6efe2}
+.flow b{color:var(--green);font-weight:600}
+
+/* experience */
+.xp{background:var(--card);border-block:1px solid var(--line)}
+.tl{list-style:none;margin:44px 0 0;padding:0;position:relative}
+.tl::before{content:"";position:absolute;left:207px;top:8px;bottom:8px;width:2px;background:linear-gradient(var(--green),var(--coral) 70%,var(--line))}
+.tl li{display:grid;grid-template-columns:180px minmax(0,1fr);gap:54px;padding:0 0 38px;position:relative}
+.tl li::before{content:"";position:absolute;left:200px;top:6px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:3px solid var(--gink)}
+.tl li.now::before{background:var(--green);box-shadow:0 0 0 6px color-mix(in srgb,var(--green) 25%,transparent)}
+.tl .when{font-weight:600;font-size:15px;color:var(--gink);white-space:nowrap;text-align:right}
+.tl .when small{display:block;font-weight:400;color:var(--mute);font-size:14px}
+.tl h3{font-size:20px}.tl .co{color:var(--mute);margin:4px 0 10px;font-size:15px}
+.tl ul{margin:0;padding-left:18px}.tl ul li{display:list-item;padding:0;margin:5px 0;font-size:15.5px}.tl ul li::before{display:none}
+.tl .chips{margin-top:12px}.tl .chips span{font-size:13px;padding:4px 10px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:2px 0 18px}
+.stats div{background:rgba(61,220,132,.08);border:1px solid #24503c;border-radius:14px;padding:12px}
+.stats b{display:block;font:700 clamp(22px,2.6vw,30px) Sora;color:var(--green)}.stats span{font-size:13px;color:#a9c7b8}
+.more-h{margin:56px 0 0;font-size:22px}
+.mini{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:16px;margin-top:20px}
+.mini article{border-radius:18px;padding:22px;background:#0e2119;border:1px solid #1f4434;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
+.mini article:hover{transform:translateY(-4px);border-color:var(--green)}
+.mini .y{font-size:13px;color:var(--green);font-weight:600}.mini h4{font:700 18px Sora;margin:6px 0 8px}
+.mini p{margin:0 0 12px;color:#b5cfc2;font-size:15px}.mini a{margin-top:auto;font-weight:600;font-size:14.5px;text-underline-offset:4px}
+.rec{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px)}
+.aw{list-style:none;margin:28px 0 0;padding:0;border-top:1px solid var(--line)}
+.aw li{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:16px 0;border-bottom:1px solid var(--line)}
+.aw b{font-weight:600}.aw span{color:var(--mute);font-size:15px;white-space:nowrap}
+.edu{margin-top:28px;padding:22px;border-radius:18px;background:var(--card);border:1px solid var(--line)}.edu p{margin:6px 0 0;color:var(--mute)}
+
+/* principles */
+.split{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px);align-items:start}
+.prin{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.prin li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;padding:20px 0;border-bottom:1px solid var(--line)}
+.prin .dot{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--coral) 15%,transparent);color:var(--coral)}
+.prin .dot svg{width:20px;height:20px}
+.prin p{margin:4px 0 0;color:var(--mute);font-size:15.5px}
+
+/* toolbox */
+.tool{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px;margin-top:36px}
+.tool div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+.tool h3{font-size:16px;margin-bottom:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{font-size:14px;padding:6px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg)}
+
+/* contact */
+.contact{background:radial-gradient(80% 120% at 20% 0%,#134a32,#0a1a14 60%);color:#e6f3ec;text-align:center}
+.contact h2{font-size:clamp(34px,5vw,56px)}
+.contact .lead{color:#a9c7b8;margin-inline:auto}
+.contact .cta{justify-content:center}
+footer{background:#050d0a;color:#7fa391;font-size:14px;padding:22px max(5vw,16px);display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between}
+
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+
+@media(max-width:900px){
+  .hero{grid-template-columns:minmax(0,1fr);padding-top:96px;text-align:left}
+  .hero .copy{justify-self:start}
+  .stage{height:56vh;min-height:360px;order:-1;margin-top:-10px}
+  .scrolldown{display:none}
+  .proj,.split,.rec{grid-template-columns:minmax(0,1fr)}
+  .tl::before{left:7px}.tl li{grid-template-columns:minmax(0,1fr);gap:6px;padding-left:34px}.tl li::before{left:0}
+  .tl .when{text-align:left}.tl .when small{display:inline;margin-left:8px}
+}
+@media(max-width:600px){nav .links a:not(.gh){display:none}.hero h1{font-size:clamp(40px,12vw,56px)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}.scrolldown::after{animation:none}}
+</style>
+</head>
+<body>
+
+<nav id="nav" aria-label="Primary">
+  <a href="#top" class="mono" aria-label="Home" style="text-decoration:none">SK</a>
+  <div class="links">
+    <a href="#expertise">Expertise</a><a href="#experience">Experience</a><a href="#work">Projects</a><a href="#toolbox">Toolbox</a>
+    <a class="gh" href="https://github.com/Sid-kaushik" target="_blank" rel="noopener">GitHub</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="copy">
+    <h1>Siddharth <span>Kaushik</span></h1>
+    <p class="role">Technical Lead – Android · FinTech · Mobile Architecture &amp; SDK Development</p>
+    <p class="intro">11+ years building scalable native Android apps with Kotlin, Java and Jetpack Compose. As Lead Consultant, I lead Android engineering for GCash across digital payments, wealth management, savings and financial services, and I designed and built a native MiniApp SDK from the ground up.</p>
+    <div class="cta">
+      <a class="btn pri" href="https://github.com/Sid-kaushik" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.7 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
+        View GitHub</a>
+      <a class="btn sec" href="#experience">Experience</a>
+      <a class="btn sec" href="https://www.linkedin.com/in/siddharth-kaushik-982593b9" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+    <div class="facts"><span><b>11+ yrs</b> Android</span><span><b>100M+</b> downloads on GCash</span><span><b>8</b> shipped products</span><span><b>Based in</b> Delhi NCR, India</span></div>
+  </div>
+  <div class="stage" id="stage" aria-label="Interactive 3D phone with orbiting modules">
+    <div class="fallback"></div>
+    <canvas id="gl"></canvas>
+    <div class="hint">Drag to turn the phone</div>
+  </div>
+  <a class="scrolldown" href="#expertise" aria-label="Scroll to expertise"></a>
+</header>
+
+<section class="band" id="expertise">
+  <div class="wrap">
+    <h2 class="reveal">What I lead</h2>
+    <p class="lead reveal">Technical direction across the whole mobile stack, from module boundaries and security posture down to the Gradle build that ships it.</p>
+    <div class="grid" id="skills"></div>
+  </div>
+</section>
+
+<section class="band xp" id="experience">
+  <div class="wrap">
+    <h2 class="reveal">Experience</h2>
+    <p class="lead reveal">From a portable diagnostics tablet app in 2015 to leading Android on one of Southeast Asia's largest finance super apps.</p>
+    <ol class="tl" id="tl"></ol>
+  </div>
+</section>
+
+<section class="band work" id="work">
+  <div class="wrap">
+    <h2 class="reveal">Projects</h2>
+    <p class="lead reveal">Products I've built or led, from FinTech at national scale to field apps for mining, retail and healthcare.</p>
+    <div class="proj">
+      <article class="card reveal">
+        <span class="k">FinTech super app · 2022 – present</span>
+        <h3>GCash Finance Super App</h3>
+        <p>Technical consultant to Globe Fintech Innovations, leading Android delivery for savings, investments, wealth management and international remittance.</p>
+        <div class="stats"><div><b>100M+</b><span>downloads</span></div><div><b>94M+</b><span>registered users</span></div><div><b>&lt;1%</b><span>production defect rate</span></div></div>
+        <ul>
+          <li>Own the technical design of inbound and outbound digital remittance journeys.</li>
+          <li>Built stock investment and wealth features with Compose, MVVM and Clean Architecture.</li>
+          <li>Crash, ANR and memory work across a wide range of devices, with weekly releases.</li>
+        </ul>
+        <div class="tags"><span>Kotlin</span><span>Jetpack Compose</span><span>Coroutines &amp; Flow</span><span>Hilt</span><span>Alipay SDK</span><span>Crashlytics</span></div>
+        <a class="more" href="https://play.google.com/store/apps/details?id=com.globe.gcash.android" target="_blank" rel="noopener">View on Google Play →</a>
+      </article>
+      <article class="card alt reveal">
+        <span class="k">Platform SDK · Sep 2025 – present</span>
+        <h3>MiniApp SDK</h3>
+        <p>A secure, reusable native SDK I built from zero that launches web mini apps inside a native container, with session management and secure external flows.</p>
+        <div class="flow" aria-label="Request flow"><i>Host app</i><b>→</b><i>Bundle resolve</i><b>→</b><i>WebView + JS bridge</i><b>→</b><i>Custom Tab</i><b>→</b><i>App Link return</i></div>
+        <ul>
+          <li>Single fat AAR via Maven, with a separate secure-flow module and a sample host.</li>
+          <li>Return routes checked as registered and verified before the browser opens.</li>
+          <li>Dynamic status bar and toolbar driven by each mini app.</li>
+        </ul>
+        <div class="tags"><span>Kotlin</span><span>Secure WebView</span><span>JS-native bridge</span><span>Koin</span><span>AAR / Maven</span></div>
+      </article>
+    </div>
+    <h3 class="more-h reveal">More projects</h3>
+    <div class="mini" id="mini"></div>
+  </div>
+</section>
+
+<section class="band" id="approach">
+  <div class="wrap split">
+    <div>
+      <h2 class="reveal">How I lead a mobile team</h2>
+      <p class="lead reveal">Good mobile platforms are mostly decisions made early and written down. These are the ones I make first.</p>
+    </div>
+    <ul class="prin" id="prin"></ul>
+  </div>
+</section>
+
+<section class="band" id="toolbox" style="padding-top:0">
+  <div class="wrap">
+    <h2 class="reveal">Toolbox</h2>
+    <div class="tool" id="tool"></div>
+  </div>
+</section>
+
+<section class="band" id="recognition" style="padding-top:0">
+  <div class="wrap rec">
+    <div class="reveal"><h2>Recognition</h2><ul class="aw" id="aw"></ul></div>
+    <div class="reveal"><h2>Education</h2>
+      <div class="edu"><h3>B.Tech, Electronics &amp; Telecommunication Engineering</h3><p>Vishweshwarya Institute of Engineering and Technology (UPTU) · 2015</p></div>
+      <h3 style="margin-top:26px">Certifications</h3>
+      <div class="chips" style="margin-top:12px"><span>Generative AI Level 101</span><span>Intro to Data Streaming with Apache Kafka</span><span>Robotics &amp; Embedded C</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band contact" id="contact">
+  <div class="wrap">
+    <h2 class="reveal">Building something mobile?</h2>
+    <p class="lead reveal">I'm happy to talk about FinTech apps, SDK design, WebView security or growing a mobile team. Reach me on LinkedIn or GitHub.</p>
+    <div class="cta reveal">
+      <a class="btn pri" href="https://www.linkedin.com/in/siddharth-kaushik-982593b9" target="_blank" rel="noopener">Connect on LinkedIn</a>
+      <a class="btn sec" href="https://github.com/Sid-kaushik" target="_blank" rel="noopener">github.com/Sid-kaushik</a>
+    </div>
+  </div>
+</section>
+<footer><span>© <span id="yr"></span> Siddharth Kaushik</span><span>Built with Three.js · Hosted on GitHub Pages</span></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const I = {
+  phone:'<rect x="6" y="2" width="12" height="20" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 18h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+  layers:'<path d="m12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5M3 16l9 5 9-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',
+  shield:'<path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6l-8-3Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="m9 12 2 2 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+  globe:'<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18" fill="none" stroke="currentColor" stroke-width="2"/>',
+  gear:'<circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+  people:'<circle cx="9" cy="8" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5M16 4.5a3.5 3.5 0 0 1 0 7M18 14.8c2 .7 3.2 2.5 3.6 5.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+  check:'<path d="m5 12 5 5 9-10" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>'
+};
+const svg = k => `<svg viewBox="0 0 24 24" aria-hidden="true">${I[k]}</svg>`;
+
+const skills = [
+  ['phone','Native Android','Kotlin-first apps and libraries, lifecycle-correct UI, edge-to-edge and dynamic system bars.'],
+  ['layers','SDK & modular architecture','Clean module boundaries, fat-AAR publishing, DI with Koin, sample hosts that prove the integration.'],
+  ['shield','Mobile security','Hardened WebViews, scoped JS bridges, App Link verification and safe return paths from the browser.'],
+  ['globe','Hybrid & mini apps','Hosting web bundles natively: resolution, caching, cookies, sessions and native–web messaging.'],
+  ['gear','Build & delivery','Gradle Kotlin DSL, version catalogs, reproducible builds and release pipelines for SDK consumers.'],
+  ['people','Technical leadership','Design reviews, audit logs and architecture docs that let a team move fast without guessing.']
+];
+document.getElementById('skills').innerHTML = skills.map(([i,t,d]) =>
+  `<div class="tile reveal"><div class="ic">${svg(i)}</div><h3>${t}</h3><p>${d}</p></div>`).join('');
+
+const xp = [
+  ['Aug 2025 – Present','Noida','Technical Lead','Ascendion Digital Solutions (formerly Collabera)',true,[
+    'Technical consultant to GCash (Globe Fintech), owning the design of inbound and outbound remittance journeys.',
+    'Built from 0-to-1 and lead a native MiniApp SDK: architecture, roadmap, secure WebView, JS-native bridge and AAR distribution.',
+    'Driving the Vue.js-to-Svelte modernisation of web journeys for performance and maintainability.',
+    'Own CI/CD, app signing and Play Console releases; set engineering standards through reviews, quality gates and mentoring.',
+    'Use AI tools (Copilot, Claude Code, Devin) for reviews, tests and docs, validating all output for accuracy and security.'],
+   ['Kotlin','Compose','Coroutines','Hilt','Secure WebView','Alipay SDK','Svelte']],
+  ['Jan 2022 – Jul 2025','Noida','Senior Software Engineer','Ascendion Digital Solutions (formerly Collabera)',false,[
+    'Built GCash stock investment and wealth management features with Compose, MVVM and Clean Architecture.',
+    'Kept the production defect rate below 1% through debugging, profiling and production-readiness ownership.',
+    'Resolved crashes, ANRs and memory leaks with Android Profiler and Crashlytics; strong unit-test coverage with JUnit and MockK.',
+    'Helped drive Agile adoption, raising delivery efficiency by 8% and user engagement by 5%.'],
+   ['Kotlin','Compose','Dagger2/Hilt','Room','MockK','SonarQube']],
+  ['Jul 2018 – Dec 2021','Gurugram','Software Developer','ANALEC Infotech',false,[
+    'Developed Android CRM apps, including ANALEC Client Manager, unifying calls, emails, meetings and feedback.',
+    'Grew monthly active user adoption by 40%, measured through Google Analytics events.',
+    'Led a 4-member team modernising legacy code for performance, maintainability and UX.'],
+   ['Java','Kotlin','MVVM','RxJava','Retrofit','Firebase']],
+  ['Feb 2017 – Jul 2018','New Delhi','Android Developer','Mobilepedia Innovation',false,[
+    'Built Adani Bunyu for Adani Group and the Francoleone retail management app.',
+    'Worked directly with client stakeholders to turn business needs into on-time mobile releases.'],
+   ['Java','SQLite','Google Maps API']],
+  ['Sep 2016 – Jan 2017','New Delhi','Android Developer','SyncSpire',false,[
+    'Architected the Sociovent and Circlelinks apps; improved code quality and release stability with ProGuard.'],
+   ['Java','REST APIs','ProGuard']],
+  ['Nov 2015 – Jul 2016','New Delhi','Junior Android Developer','Public Health Technologies',false,[
+    'Implemented core architecture and UI for Swasthya Slate, running up to 33 diagnostic tests from a tablet, with data visualisation.'],
+   ['Java','Custom Views','SQLite']]
+];
+document.getElementById('tl').innerHTML = xp.map(([w,pl,r,c,now,b,t]) =>
+  `<li class="reveal${now?' now':''}"><div class="when">${w}<small>${pl}</small></div><div><h3>${r}</h3><p class="co">${c}</p>
+   <ul>${b.map(x=>`<li>${x}</li>`).join('')}</ul><div class="chips">${t.map(x=>`<span>${x}</span>`).join('')}</div></div></li>`).join('');
+
+const gp = 'https://play.google.com/store/apps/details?id=';
+const mini = [
+  ['2018 – 2021','ANALEC Client Manager','CRM that unifies calls, emails, meetings and feedback into one client-engagement workflow.',gp+'com.analec.clientmanager','Google Play'],
+  ['2018','Adani Bunyu','Coal extraction, supply chain and operational tracking across the mining lifecycle for Adani Group.'],
+  ['2017','Francoleone','Retail app for shoe orders, warehouse-to-store inventory, sales, staff attendance and map-based store views.'],
+  ['2016 – 2017','Circlelinks','B2B network where retailers, wholesalers and manufacturers showcase products and connect.',gp+'in.circlelinks.www.circlelinks','Google Play'],
+  ['2016','Sociovent','Event app with schedules, RSVP by event code, offline access, session reminders and attendee networking.',gp+'com.syncspire.www.eventvisitor','Google Play'],
+  ['2015 – 2016','Swasthya Slate','Point-of-care diagnostics: tablets and phones running up to 33 tests at home, in clinics and remote areas.'],
+  ['Open source','kaushiks-github','Reference app for the GitHub public API using MVVM, Retrofit and LiveData.','https://github.com/Sid-kaushik/kaushiks-github','GitHub']
+];
+document.getElementById('mini').innerHTML = mini.map(([y,n,d,u,l]) =>
+  `<article class="reveal"><span class="y">${y}</span><h4>${n}</h4><p>${d}</p>${u?`<a href="${u}" target="_blank" rel="noopener">${l} →</a>`:''}</article>`).join('');
+
+const aw = [['CEO Recognition Award','Nov 2026'],['Going Above and Beyond','Sep 2023'],['Going Above and Beyond','Dec 2022'],["People's Choice Award & One Team Award",'Jul 2022']];
+document.getElementById('aw').innerHTML = aw.map(([a,d]) => `<li><b>${a}</b><span>${d}</span></li>`).join('');
+
+const prin = [
+  ['Fail loudly, early, and with a name','An integration mistake should surface as a specific error before the user is stranded, not as a silent dead end.'],
+  ['Security is a default, not a feature','WebView settings, bridge scopes and deep-link routes start closed and are opened on purpose.'],
+  ['Document the why next to the code','READMEs and audit logs that explain decisions outlive any single sprint or team member.'],
+  ['Small, reviewable changes','Clear commits and focused pull requests keep a platform shippable every day.']
+];
+document.getElementById('prin').innerHTML = prin.map(([t,d]) =>
+  `<li class="reveal"><span class="dot">${svg('check')}</span><div><h3>${t}</h3><p>${d}</p></div></li>`).join('');
+
+const tool = [
+  ['Languages & UI',['Kotlin','Java','JavaScript','Jetpack Compose','Material Design 3','XML Layouts']],
+  ['Android & Jetpack',['Coroutines','Flow / StateFlow','ViewModel','Room','DataStore','WorkManager','Navigation','FCM','Deep Linking']],
+  ['Architecture & DI',['Clean Architecture','MVVM','MVI','Multi-module','Hilt','Dagger2','Koin','RxJava']],
+  ['SDK & security',['MiniApp SDK','JS-native bridge','Secure WebView','Alipay SDK','SSL pinning','Android Keystore','AAR / Maven']],
+  ['Quality & performance',['JUnit','Espresso','MockK','Compose UI tests','Android Profiler','R8 / ProGuard','Crashlytics','SonarQube']],
+  ['Delivery & AI',['Gradle KTS','Fastlane','CI/CD','Play Console','Retrofit','GraphQL','Claude Code','Copilot','Devin']]
+];
+document.getElementById('tool').innerHTML = tool.map(([h,c]) =>
+  `<div class="reveal"><h3>${h}</h3><div class="chips">${c.map(x=>`<span>${x}</span>`).join('')}</div></div>`).join('');
+document.getElementById('yr').textContent = new Date().getFullYear();
+
+/* nav + reveal */
+const nav = document.getElementById('nav');
+addEventListener('scroll', () => nav.classList.toggle('solid', scrollY > 40), {passive:true});
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.12});
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+/* ---------- 3D scene ---------- */
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const stage = document.getElementById('stage'), cv = document.getElementById('gl');
+let renderer;
+try { renderer = new THREE.WebGLRenderer({canvas:cv, antialias:true, alpha:true}); } catch (e) { renderer = null; }
+if (!renderer || !window.THREE) { document.documentElement.classList.add('nogl'); }
+else {
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  const scene = new THREE.Scene();
+  const cam = new THREE.PerspectiveCamera(35, 1, .1, 100);
+  cam.position.set(0, 0, 11);
+
+  scene.add(new THREE.AmbientLight(0xbfe8d0, .55));
+  const key = new THREE.DirectionalLight(0xffffff, 1.1); key.position.set(4, 6, 8); scene.add(key);
+  const gLight = new THREE.PointLight(0x3ddc84, 2.2, 20); gLight.position.set(-4, 2, 3); scene.add(gLight);
+  const cLight = new THREE.PointLight(0xff7a59, 1.6, 20); cLight.position.set(4, -3, 2); scene.add(cLight);
+
+  const root = new THREE.Group(); scene.add(root);
+
+  /* phone body: extruded rounded rectangle */
+  const W = 2.3, H = 4.7, R = .38;
+  const shape = new THREE.Shape();
+  shape.moveTo(-W/2 + R, -H/2); shape.lineTo(W/2 - R, -H/2); shape.quadraticCurveTo(W/2, -H/2, W/2, -H/2 + R);
+  shape.lineTo(W/2, H/2 - R); shape.quadraticCurveTo(W/2, H/2, W/2 - R, H/2); shape.lineTo(-W/2 + R, H/2);
+  shape.quadraticCurveTo(-W/2, H/2, -W/2, H/2 - R); shape.lineTo(-W/2, -H/2 + R); shape.quadraticCurveTo(-W/2, -H/2, -W/2 + R, -H/2);
+  const body = new THREE.Mesh(
+    new THREE.ExtrudeGeometry(shape, {depth:.22, bevelEnabled:true, bevelThickness:.06, bevelSize:.06, bevelSegments:6, curveSegments:24}),
+    new THREE.MeshStandardMaterial({color:0x14261e, metalness:.75, roughness:.28}));
+  body.position.z = -.14; root.add(body);
+
+  /* live screen texture */
+  const sc = document.createElement('canvas'); sc.width = 512; sc.height = 1040;
+  const g = sc.getContext('2d');
+  const tex = new THREE.CanvasTexture(sc); tex.anisotropy = 4;
+  const screen = new THREE.Mesh(new THREE.PlaneGeometry(W - .16, H - .16), new THREE.MeshBasicMaterial({map:tex}));
+  screen.position.z = .145; root.add(screen);
+  const rr = (x,y,w,h,r) => { g.beginPath(); g.roundRect ? g.roundRect(x,y,w,h,r) : g.rect(x,y,w,h); };
+  const tiles = ['#3ddc84','#ff7a59','#7cc6ff','#ffd166','#b8f2d4','#ffb3a0'];
+  const names = ['Payments','Rewards','Travel','Bills','Invest','Offers'];
+  function drawScreen(t) {
+    const gr = g.createLinearGradient(0,0,0,1040); gr.addColorStop(0,'#0f2a1f'); gr.addColorStop(1,'#07140f');
+    g.fillStyle = gr; g.fillRect(0,0,512,1040);
+    g.fillStyle = '#e6f3ec'; g.font = '600 26px Inter,sans-serif'; g.fillText('9:41', 36, 56);
+    g.fillRect(420,38,48,20); g.fillStyle='#3ddc84'; g.fillRect(423,41,30,14);
+    g.fillStyle = '#e6f3ec'; g.font = '700 46px Sora,sans-serif'; g.fillText('Mini apps', 36, 150);
+    g.fillStyle = '#9bb8aa'; g.font = '400 24px Inter,sans-serif'; g.fillText('Loaded securely in the host', 36, 190);
+    const active = Math.floor(t / 1.2) % 6;
+    for (let i = 0; i < 6; i++) {
+      const cx = 36 + (i % 3) * 150, cy = 236 + Math.floor(i / 3) * 190;
+      const lift = i === active ? 8 * Math.sin((t % 1.2) / 1.2 * Math.PI) : 0;
+      g.fillStyle = i === active ? 'rgba(61,220,132,.18)' : 'rgba(255,255,255,.05)';
+      rr(cx, cy - lift, 136, 166, 26); g.fill();
+      g.fillStyle = tiles[i]; rr(cx + 34, cy + 26 - lift, 68, 68, 20); g.fill();
+      g.fillStyle = '#e6f3ec'; g.font = '500 22px Inter,sans-serif'; g.textAlign = 'center';
+      g.fillText(names[i], cx + 68, cy + 132 - lift); g.textAlign = 'left';
+    }
+    g.fillStyle = 'rgba(255,255,255,.06)'; rr(36, 636, 440, 200, 28); g.fill();
+    g.fillStyle = '#e6f3ec'; g.font = '600 26px Inter,sans-serif'; g.fillText('Secure flow', 64, 690);
+    g.fillStyle = '#9bb8aa'; g.font = '400 21px Inter,sans-serif'; g.fillText('Custom Tab → verified App Link', 64, 728);
+    const p = (t * .35) % 1;
+    g.fillStyle = 'rgba(255,255,255,.1)'; rr(64, 764, 384, 14, 7); g.fill();
+    g.fillStyle = p > .8 ? '#3ddc84' : '#ff7a59'; rr(64, 764, 384 * Math.min(p / .8, 1), 14, 7); g.fill();
+    g.fillStyle = p > .8 ? '#3ddc84' : '#ffd2c4'; g.font = '500 20px Inter,sans-serif';
+    g.fillText(p > .8 ? 'Returned to app' : 'Awaiting return…', 64, 812);
+    g.fillStyle = 'rgba(255,255,255,.07)'; rr(36, 900, 440, 92, 30); g.fill();
+    for (let i = 0; i < 4; i++) { g.fillStyle = i === 0 ? '#3ddc84' : '#5d7a6c'; g.beginPath(); g.arc(100 + i * 104, 946, 12, 0, 7); g.fill(); }
+    tex.needsUpdate = true;
+  }
+
+  /* camera bump */
+  const lens = new THREE.Mesh(new THREE.CylinderGeometry(.13,.13,.06,24), new THREE.MeshStandardMaterial({color:0x0a0f0d, metalness:.9, roughness:.2}));
+  lens.rotation.x = Math.PI/2; lens.position.set(-.6, 1.8, -.24); root.add(lens);
+
+  /* orbit rings */
+  const ringMat = c => new THREE.MeshBasicMaterial({color:c, transparent:true, opacity:.55});
+  const ring1 = new THREE.Mesh(new THREE.TorusGeometry(3.6, .012, 8, 160), ringMat(0x3ddc84));
+  ring1.rotation.set(1.25, .2, 0); scene.add(ring1);
+  const ring2 = new THREE.Mesh(new THREE.TorusGeometry(4.2, .01, 8, 160), ringMat(0xff7a59));
+  ring2.rotation.set(1.05, -.5, .3); scene.add(ring2);
+
+  /* orbiting modules */
+  const mods = [
+    {m:new THREE.Mesh(new THREE.BoxGeometry(.55,.55,.55), new THREE.MeshStandardMaterial({color:0x3ddc84, metalness:.3, roughness:.35})), ring:ring1, r:3.6, s:.45, o:0},
+    {m:new THREE.Mesh(new THREE.OctahedronGeometry(.38), new THREE.MeshStandardMaterial({color:0xff7a59, metalness:.3, roughness:.3, flatShading:true})), ring:ring2, r:4.2, s:-.32, o:2},
+    {m:new THREE.Mesh(new THREE.TorusKnotGeometry(.22,.07,90,12), new THREE.MeshStandardMaterial({color:0xe6f3ec, metalness:.6, roughness:.25})), ring:ring1, r:3.6, s:.45, o:Math.PI},
+    {m:new THREE.Mesh(new THREE.IcosahedronGeometry(.3), new THREE.MeshStandardMaterial({color:0x7cc6ff, metalness:.4, roughness:.3, flatShading:true})), ring:ring2, r:4.2, s:-.32, o:4.6}
+  ];
+  mods.forEach(d => scene.add(d.m));
+  const tmp = new THREE.Vector3();
+
+  /* particle field */
+  const N = 900, pos = new Float32Array(N * 3);
+  for (let i = 0; i < N; i++) { const r = 6 + Math.random() * 10, a = Math.random() * 6.283, b = Math.acos(2 * Math.random() - 1);
+    pos[i*3] = r * Math.sin(b) * Math.cos(a); pos[i*3+1] = r * Math.sin(b) * Math.sin(a) * .7; pos[i*3+2] = r * Math.cos(b) - 6; }
+  const pg = new THREE.BufferGeometry(); pg.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  const stars = new THREE.Points(pg, new THREE.PointsMaterial({color:0x9ff0c4, size:.045, transparent:true, opacity:.75}));
+  scene.add(stars);
+
+  /* interaction */
+  let tx = 0, ty = 0, dragX = 0, dragging = false, lastX = 0, spin = 0;
+  stage.addEventListener('pointermove', e => {
+    const b = stage.getBoundingClientRect(); tx = ((e.clientX - b.left) / b.width - .5); ty = ((e.clientY - b.top) / b.height - .5);
+    if (dragging) { spin += (e.clientX - lastX) * .01; lastX = e.clientX; }
+  });
+  stage.addEventListener('pointerdown', e => { dragging = true; lastX = e.clientX; cv.style.cursor = 'grabbing'; });
+  addEventListener('pointerup', () => { dragging = false; cv.style.cursor = 'grab'; });
+  stage.addEventListener('pointerleave', () => { tx = ty = 0; });
+
+  const size = () => { const w = stage.clientWidth, h = stage.clientHeight; renderer.setSize(w, h, false); cam.aspect = w / h;
+    cam.position.z = w < 520 ? 13.5 : 11; cam.updateProjectionMatrix(); };
+  const ro = new ResizeObserver(size); ro.observe(stage); size();
+
+  let visible = true;
+  const vis = new IntersectionObserver(es => { visible = es[0].isIntersecting; }); vis.observe(stage);
+
+  const clock = new THREE.Clock(); let lastDraw = -1;
+  function frame() {
+    const t = reduce ? 2 : clock.getElapsedTime();
+    if (t - lastDraw > .06 || reduce) { drawScreen(t); lastDraw = t; }
+    const sY = Math.min(scrollY / innerHeight, 1);
+    dragX += (spin - dragX) * .08;
+    root.rotation.y = -.35 + tx * .8 + dragX + Math.sin(t * .5) * .12 + sY * 1.2;
+    root.rotation.x = .08 + ty * .4 + Math.sin(t * .7) * .04;
+    root.position.y = Math.sin(t * 1.1) * .12 - sY * .6;
+    mods.forEach(d => { const a = t * d.s + d.o; tmp.set(Math.cos(a) * d.r, Math.sin(a) * d.r, 0).applyEuler(d.ring.rotation);
+      d.m.position.copy(tmp); d.m.rotation.x = t * .9; d.m.rotation.y = t * .6; });
+    ring1.rotation.z = t * .05; ring2.rotation.z = -t * .04;
+    stars.rotation.y = t * .015;
+    renderer.render(scene, cam);
+  }
+  if (reduce) { frame(); addEventListener('resize', frame); }
+  else { const loop = () => { if (visible) frame(); requestAnimationFrame(loop); }; loop(); }
+}
+}
+</script>
+</body>
+</html>
