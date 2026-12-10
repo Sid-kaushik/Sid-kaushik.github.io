@@ -20,7 +20,15 @@ Interactive 3D portfolio · built with Three.js · hosted on GitHub Pages
 
 ## About me
 
-I'm an Android Technical Lead with **11+ years** of experience building native apps in Kotlin, Java and Jetpack Compose. I lead Android work on the **GCash finance super app** (100M+ downloads, 94M+ registered users). I also designed and built a **native MiniApp SDK** from scratch, with a secure WebView, a JS-native bridge and AAR distribution.
+# Siddharth Kaushik
+
+**Technical Lead – Android | FinTech | Mobile Architecture & SDK Development**
+
+Android engineering professional with **11+ years of experience** building scalable native Android applications using Kotlin, Java, and Jetpack Compose. Currently working as a Lead Consultant and leading Android engineering initiatives for GCash, delivering solutions across digital payments, wealth management, savings, and financial services.
+
+Designed and developed a native **MiniApp SDK from the ground up**, enabling secure web-based mini-app integration within native Android applications through WebView architecture, JavaScript-to-native bridging, session management, and AAR-based distribution.
+
+Passionate about mobile architecture, engineering excellence, platform security, technical leadership, and building reusable SDKs that accelerate fintech product development.
 
 ## What's on the site
 
